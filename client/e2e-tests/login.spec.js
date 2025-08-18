@@ -6,7 +6,9 @@ test.describe('Given a user is on the login page', { tag: '@login' }, () => {
     await gotoLoginPage(page);
     await enterCredentials(page, 'reta_kuhic@putsbox.com', '123456');
     await submitLoginForm(page);
-
+    if (await page.url().includes('/login')) {
+    throw new Error('Login failed — still on /login page');
+} 
     await expect(page).toHaveURL(/.*\/dashboard/);
   });
 
